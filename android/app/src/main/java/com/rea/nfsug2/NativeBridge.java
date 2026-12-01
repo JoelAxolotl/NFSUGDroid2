@@ -25,15 +25,16 @@ public final class NativeBridge {
     public static final int BTN_B = 0x2000;
     public static final int BTN_X = 0x4000;
     public static final int BTN_Y = 0x8000;
-    /** Overlay-only menu button: sent to the game as the Enter key. */
-    public static final int BTN_OK = 0x10000;
 
     /** Input sources; the native side merges them so touch and controller can coexist. */
     public static final int SOURCE_TOUCH = 0;
     public static final int SOURCE_CONTROLLER = 1;
 
-    /** Boots the guest once per process. Returns false if the executable cannot be loaded. */
-    public static native boolean start(String gameDir, String userDir);
+    /**
+     * Boots the guest once per process. Returns false if the executable cannot be loaded.
+     * {@code saveDir} holds the game's profiles; null keeps them in the user folder.
+     */
+    public static native boolean start(String gameDir, String userDir, String saveDir);
 
     public static native void surfaceChanged(Surface surface, int width, int height);
 
@@ -48,6 +49,9 @@ public final class NativeBridge {
 
     /** Physical keyboard: DirectInput scan code (DIK_*). */
     public static native void keyEvent(int dikScanCode, boolean down);
+
+    /** True while the game's driving controls are active (false in menus). */
+    public static native boolean isDriving();
 
     /** One-line human readable boot/run status for the HUD. */
     public static native String status();

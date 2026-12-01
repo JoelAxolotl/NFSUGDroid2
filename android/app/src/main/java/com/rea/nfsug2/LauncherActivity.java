@@ -1,11 +1,17 @@
 package com.rea.nfsug2;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -26,6 +32,7 @@ public class LauncherActivity extends Activity {
 
     private GamePaths paths;
     private TextView status;
+    private Button access;
     private Button start;
 
     @Override
@@ -67,6 +74,15 @@ public class LauncherActivity extends Activity {
                 prefs.edit().putBoolean(PREF_OVERLAY, on).apply());
         col.addView(overlay);
 
+        access = new Button(this);
+        access.setText("Allow access to the Games folder (for saves)");
+        access.setOnClickListener(v -> requestStorageAccess());
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        alp.gravity = Gravity.START;
+        alp.topMargin = 24;
+        col.addView(access, alp);
+
         start = new Button(this);
         start.setText("Start game");
         start.setOnClickListener(v -> launchGame());
@@ -104,10 +120,41 @@ public class LauncherActivity extends Activity {
               .append("  adb push \"NFS Underground 2/.\" ")
               .append(paths.game.getAbsolutePath()).append("\n");
         }
-        sb.append("\nUser data (saves, settings, logs):\n  ").append(paths.user.getAbsolutePath());
+        File saves = paths.prepareSaves(this);
+        if (saves != null) {
+            sb.append("\nSaves (copy your PC's %LOCALAPPDATA%\\NFS Underground 2 profiles here):\n  ")
+              .append(saves.getAbsolutePath()).append("\n");
+            access.setVisibility(View.GONE);
+        } else {
+            sb.append("\nSaves: no access to ").append(paths.saves.getAbsolutePath())
+              .append(" yet, so they stay in the app folder:\n  ").append(paths.legacySaves.getAbsolutePath())
+              .append("\n  Tap \"Allow access\" to use the Games folder.\n");
+            access.setVisibility(View.VISIBLE);
+        }
+        sb.append("\nSettings and logs:\n  ").append(paths.user.getAbsolutePath());
         status.setText(sb.toString());
         start.setEnabled(ok);
         return ok;
+    }
+
+    /** "All files access" on Android 11+, the storage permission on Android 10. */
+    private void requestStorageAccess() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (ActivityNotFoundException e) {
+                startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+            }
+        } else {
+            requestPermissions(new String[] {Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        refresh();
     }
 
     private void launchGame() {

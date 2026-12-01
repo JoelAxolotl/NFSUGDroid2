@@ -11,7 +11,8 @@ namespace proc {
 
 struct Config {
     std::string game_dir;  // host path that appears to the guest as kGameRootWin
-    std::string user_dir;  // saves, registry, logs
+    std::string user_dir;  // registry, logs, other profile data
+    std::string save_dir;  // the game's save folder (AppData\Local\NFS Underground 2); empty = under user_dir
 };
 
 // Windows-side location of the game. Short and space-free on purpose.

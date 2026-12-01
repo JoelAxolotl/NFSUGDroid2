@@ -68,32 +68,64 @@ Recompiling takes about a minute and the APK build a few more. Re-run with only 
 code changes; the game data only needs pushing once.
 
 > **Never uninstall the app.** Uninstalling deletes `/sdcard/Android/data/com.rea.nfsug2`, including
-> the pushed game data and your saves. Installing over it (`adb install -r`) is safe.
+> the pushed game data and settings. Installing over it (`adb install -r`) is safe. Saves in the
+> shared `Games` folder (below) survive an uninstall.
 
 On the phone, open **NFSUG2**, check that the launcher finds `SPEED2.EXE`, and tap **Start game**.
+
+### Save games
+
+Saves live in **Internal storage → Games → NFS Underground 2** (`/sdcard/Games/NFS Underground 2`).
+The launcher creates the folder if it doesn't exist. It uses the PC's layout
+(`%LOCALAPPDATA%\NFS Underground 2`), one folder per profile, so profiles can be copied between PC
+and phone with a file manager or with:
+
+```powershell
+adb push "$env:LOCALAPPDATA\NFS Underground 2\." "/sdcard/Games/NFS Underground 2/"
+```
+
+Using a shared folder needs **All files access** (Android 11+) or the storage permission
+(Android 10). The launcher asks for it with **Allow access to the Games folder**. On the first run
+with access, saves from the old app-private location (`files/user/profile/AppData/Local/NFS
+Underground 2`) are copied over; a profile already in the Games folder is never overwritten. Without
+access, saves stay in the old location.
 
 ## Playing
 
 ### Controls
 
-The touch overlay and physical controllers drive the game through its own default keyboard
-bindings (read from the DirectInput action maps the game registers):
+The on-screen pad is an Xbox controller, and physical controllers use the same layout. Both
+drive the game through its own default keyboard bindings, the `DIKEYBOARD_*` actions of the
+DirectInput action maps in `SPEED2.EXE`. A control's function follows the map the game has
+active: driving, or menus. A button held while the game switches maps keeps its old meaning
+until you release it. The small caption on each on-screen button shows its current function.
 
-| On-screen / controller | Game action | Key sent |
+| Xbox control | Driving | Menus |
 |---|---|---|
-| GAS / right trigger | Throttle | Up + W |
-| BRAKE / left trigger | Brake / reverse | Down + S |
-| STEER stick / left stick (X) / D-pad | Steer, menu navigation | Left / Right (D-pad also Up / Down) |
-| E-BRK / X | Handbrake | Space |
-| NOS / A | Nitrous (A also accepts in menus) | Left Alt (+ Enter) |
-| GEAR ▶ / RB, ◀ GEAR / LB | Shift up / down | Left Shift / Left Ctrl |
-| CAM / Y | Change camera | C |
-| Back / Select | Look back | B |
-| OK | Accept | Enter |
-| BACK, ❚❚ / B, Start | Back, pause | Esc |
+| RT | Gas (Up + W) | Menu button 3 (`.`) |
+| LT | Brake / reverse (Down + S) | Menu button 2 (`,`) |
+| Left stick | Steer (Left / Right) | Navigate (arrows) |
+| D-pad ▲ ◀ ▼ ▶ | Engage event (Enter), world map (M), legend (T), messages (Tab) | Navigate (arrows) |
+| A | E-brake (Space) | Select (Enter) |
+| B | Nitrous (Left Alt) | Back (Esc) |
+| X | Look back (B) | Customise (C) |
+| Y | Change camera (C) | Preset (P) |
+| RB / LB | Shift up / down (Left Shift / Left Ctrl) | R1 / L1 (`]` / `[`) |
+| Start | Pause (Esc) | Back (Esc) |
+| Back | Reset car (R) | Quit (Q) |
+| Right stick up / down (controller only) | Shift up / down | Zoom in / out (Home / End) |
+| LS / RS click (controller only) | Hydraulics pressurise / bounce (H / J) | Race options (R) / help (H) |
 
-The overlay hides itself while a physical controller is in use (toggle on the launcher screen).
-Physical keyboards are passed through as-is.
+The PC version has no keyboard binding for some console menu buttons. Customise and Preset on
+X / Y are the nearest equivalents in the game's menu map.
+
+On screen, RT and LT sit side by side at the bottom right, so one thumb can slide between gas
+and brake. The left stick floats: touch anywhere on the free left half. The overlay hides
+itself while a physical controller is in use (toggle it on the launcher screen). Physical
+keyboards are passed through as-is.
+
+Windows input mods such as XtendedInput or the WidescreenFix `.asi` plugins are not loaded
+(the app provides its own `dinput8`). Copying them to the phone has no effect.
 
 ### Widescreen (16:9)
 
@@ -128,7 +160,8 @@ the executable's identity check passes.
 | `game/` | Your game data (`SPEED2.EXE`, `GLOBAL`, `CARS`, `TRACKS`, …, plus the 0-byte `foobar` disc marker) |
 | `user/log.txt`, `user/log.prev.txt` | Runtime log of the current and previous run |
 | `user/registry.txt` | The game's registry settings (graphics options, …) |
-| `user/profile/` | Save games |
+| `user/profile/` | The game's Windows user profile; save games only without Games-folder access (see [Save games](#save-games)) |
+| `/sdcard/Games/NFS Underground 2/` (shared storage) | Save games, one folder per profile |
 | `user/aot_profile.txt` | Functions seen at run time, for the recompiler's `-Profile` |
 
 ## How it works

@@ -329,7 +329,8 @@ bool boot(const Config& cfg, std::string& error) {
     // Null page guard: everything below kNullGuardEnd stays PROT_NONE.
     hle::init();
     hle::set_trace(access((cfg.user_dir + "/trace_hle").c_str(), F_OK) == 0);
-    vfs::init(cfg.game_dir, cfg.user_dir);
+    vfs::init(cfg.game_dir, cfg.user_dir, cfg.save_dir);
+    LOGI("saves: %s", cfg.save_dir.empty() ? "(app user folder)" : cfg.save_dir.c_str());
     g_thread_return_thunk = hle::make_thunk("<thread-return>", thread_return_hle, 0);
 
     std::string exe = vfs::to_host(std::string(kGameRootWin) + "\\" + kExeName);

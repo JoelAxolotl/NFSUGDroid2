@@ -24,9 +24,9 @@ std::string jstr(JNIEnv* env, jstring s) {
 extern "C" {
 
 JNIEXPORT jboolean JNICALL Java_com_rea_nfsug2_NativeBridge_start(JNIEnv* env, jclass, jstring game,
-                                                                   jstring user) {
+                                                                   jstring user, jstring saves) {
     if (g_started.exchange(true)) return JNI_TRUE;
-    proc::Config cfg{jstr(env, game), jstr(env, user)};
+    proc::Config cfg{jstr(env, game), jstr(env, user), saves ? jstr(env, saves) : std::string()};
     std::string err;
     if (!proc::boot(cfg, err)) {
         LOGE("boot failed: %s", err.c_str());
@@ -65,6 +65,10 @@ JNIEXPORT void JNICALL Java_com_rea_nfsug2_NativeBridge_setPadState(JNIEnv*, jcl
 
 JNIEXPORT void JNICALL Java_com_rea_nfsug2_NativeBridge_keyEvent(JNIEnv*, jclass, jint dik, jboolean down) {
     input::set_key(dik, down == JNI_TRUE);
+}
+
+JNIEXPORT jboolean JNICALL Java_com_rea_nfsug2_NativeBridge_isDriving(JNIEnv*, jclass) {
+    return input::driving() ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jstring JNICALL Java_com_rea_nfsug2_NativeBridge_status(JNIEnv* env, jclass) {

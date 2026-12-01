@@ -17,6 +17,8 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import java.io.File;
+
 /**
  * Hosts the game. Runs in its own process (":game") because the guest owns
  * process-wide native state and may call ExitProcess.
@@ -63,7 +65,9 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback, Co
 
         controller = new ControllerInput(this);
 
-        if (!NativeBridge.start(paths.game.getAbsolutePath(), paths.user.getAbsolutePath())) {
+        File saves = paths.prepareSaves(this);
+        if (!NativeBridge.start(paths.game.getAbsolutePath(), paths.user.getAbsolutePath(),
+                saves != null ? saves.getAbsolutePath() : null)) {
             hud.setText("Failed to start: " + NativeBridge.status());
         }
         ui.post(statusPoll);
@@ -84,7 +88,7 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback, Co
             ui.postDelayed(this, 250);
         }
     };
-
+    
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);

@@ -8,6 +8,12 @@
         android:minSdkVersion="29"
         android:targetSdkVersion="34" />
 
+    <!-- Save profiles live in the shared Internal storage/Games/NFS Underground 2 folder. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
     <uses-feature
         android:glEsVersion="0x00030002"
         android:required="true" />
@@ -26,6 +32,7 @@
         android:icon="@android:drawable/sym_def_app_icon"
         android:isGame="true"
         android:label="NFS Underground 2"
+        android:requestLegacyExternalStorage="true"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" >
         <activity
             android:name="com.rea.nfsug2.LauncherActivity"

@@ -18,6 +18,14 @@ uint8_t g_game_state[256];  // last game-visible keyboard, for transition events
 std::deque<KeyEvent> g_events;  // bounded log of transitions
 uint64_t g_next_seq = 1;
 
+bool g_driving = false;     // active keyboard action map (set_driving)
+uint32_t g_held = 0;        // controls() at the last update
+uint32_t g_held_drive = 0;  // of g_held: pressed while the driving map was active
+
+// Analog inputs used as digital controls, above the Xbox button bits.
+constexpr uint32_t kLTrig = 1u << 20, kRTrig = 1u << 21, kLsUp = 1u << 22, kLsDown = 1u << 23, kRsUp = 1u << 24,
+                   kRsDown = 1u << 25;
+
 float pick(float a, float b) { return std::fabs(a) >= std::fabs(b) ? a : b; }
 
 Pad merged_locked() {
@@ -34,36 +42,84 @@ Pad merged_locked() {
     return m;
 }
 
+// The pad's buttons plus its analog inputs as digital controls.
+uint32_t controls(const Pad& p) {
+    uint32_t c = p.buttons & 0xFFFFu;
+    if (p.lt > 0.3f) c |= kLTrig;
+    if (p.rt > 0.3f) c |= kRTrig;
+    if (p.ly < -0.5f) c |= kLsUp;
+    if (p.ly > 0.5f) c |= kLsDown;
+    if (p.ry < -0.5f) c |= kRsUp;
+    if (p.ry > 0.5f) c |= kRsDown;
+    return c;
+}
+
+// Xbox pad -> NFSU2's own default keyboard bindings (the DIKEYBOARD_* semantics
+// of the action maps in SPEED2.EXE), with the console layout:
+//
+//   control   driving (map with Throttle)        menus (front-end maps)
+//   RT / LT   throttle Up+W / brake Down+S       Menu Button 3 '.' / Button 2 ','
+//   LS        steer Left/Right                   navigate (arrows)
+//   D-pad     Engage Enter, World map M,         navigate (arrows)
+//             Legend T, SMS Tab (up/left/down/right)
+//   A / B     handbrake Space / nitrous LAlt     select Enter / back Esc
+//   X / Y     look back B / camera C             customise C / preset P
+//   RB / LB   shift up LShift / down LCtrl       Menu R1 ']' / L1 '['
+//   RS y      shift up / down                    zoom in Home / out End
+//   Start     pause Esc                          back Esc
+//   Back      respot R                           quit Q
+//   LS / RS   hydraulics H / J                   race options R / help H
+//
+// Throttle and brake also press W/S because the driving map marks Up/Down
+// DIA_APPNOMAP for them. The left stick's Y axis never touches the throttle.
+// A control keeps the context it was pressed in until released, so a held
+// button never turns into a menu action when the game changes maps.
 void game_keys_locked(uint8_t keys[256]) {
     memcpy(keys, g_keys, 256);
-    Pad p = merged_locked();
+    const Pad p = merged_locked();
+    const uint32_t drv = g_held & g_held_drive, fe = g_held & ~g_held_drive;
     auto press = [&](int dik, bool on) {
         if (on) keys[dik] = 0x80;
     };
-    // Keys are NFSU2's default keyboard bindings, taken from the DirectInput
-    // action map the game registers (appdata: 1 throttle, 2 brake, 3/4 steer,
-    // 5 handbrake, 6 nitrous, 7 shift up, 8 shift down, 9 look back, 10 camera,
-    // 12 pause). The stick only steers (its Y axis must not touch the throttle).
-    // In the driving action map the game marks Up as DIA_APPNOMAP for Throttle,
-    // so throttle (and, symmetrically, brake) also press the WASD binding.
-    press(0xC8, (p.buttons & kDpadUp) || p.rt > 0.3f);       // Up: throttle / menu up
-    press(0x11, p.rt > 0.3f);                                // W: throttle (driving map)
-    press(0xD0, (p.buttons & kDpadDown) || p.lt > 0.3f);     // Down: brake-reverse / menu down
-    press(0x1F, p.lt > 0.3f);                                // S: brake-reverse (driving map)
-    press(0xCB, (p.buttons & kDpadLeft) || p.lx < -0.35f);   // Left: steer / menu left
-    press(0xCD, (p.buttons & kDpadRight) || p.lx > 0.35f);   // Right: steer / menu right
-    press(0x1C, (p.buttons & kA) || (p.buttons & kOk));      // Enter: accept
-    press(0x01, (p.buttons & kB) || (p.buttons & kStart));   // Esc: back / pause
-    press(0x39, p.buttons & kX);                             // Space: handbrake
-    press(0x38, p.buttons & kA);                             // Left Alt: nitrous
-    press(0x2A, p.buttons & kRB);                            // Left Shift: shift up
-    press(0x1D, p.buttons & kLB);                            // Left Ctrl: shift down
-    press(0x30, p.buttons & kBack);                          // B: look back
-    press(0x2E, p.buttons & kY);                             // C: camera
+    press(0xCB, p.lx < -0.35f || (fe & kDpadLeft));
+    press(0xCD, p.lx > 0.35f || (fe & kDpadRight));
+    press(0xC8, (drv & kRTrig) || (fe & (kDpadUp | kLsUp)));
+    press(0xD0, (drv & kLTrig) || (fe & (kDpadDown | kLsDown)));
+    // driving
+    press(0x11, drv & kRTrig);
+    press(0x1F, drv & kLTrig);
+    press(0x39, drv & kA);
+    press(0x38, drv & kB);
+    press(0x30, drv & kX);
+    press(0x2E, (drv & kY) || (fe & kX));
+    press(0x2A, drv & (kRB | kRsUp));
+    press(0x1D, drv & (kLB | kRsDown));
+    press(0x01, (drv & kStart) || (fe & (kB | kStart)));
+    press(0x13, (drv & kBack) || (fe & kLThumb));
+    press(0x1C, (drv & kDpadUp) || (fe & kA));
+    press(0x32, drv & kDpadLeft);
+    press(0x14, drv & kDpadDown);
+    press(0x0F, drv & kDpadRight);
+    press(0x23, (drv & kLThumb) || (fe & kRThumb));
+    press(0x24, drv & kRThumb);
+    // menus
+    press(0x19, fe & kY);
+    press(0x1A, fe & kLB);
+    press(0x1B, fe & kRB);
+    press(0x33, fe & kLTrig);
+    press(0x34, fe & kRTrig);
+    press(0x10, fe & kBack);
+    press(0xC7, fe & kRsUp);
+    press(0xCF, fe & kRsDown);
 }
 
 // Records transitions of the game-visible keyboard. Called with g_mu held.
 void update_events_locked() {
+    const uint32_t now_held = controls(merged_locked());
+    const uint32_t pressed = now_held & ~g_held;
+    g_held_drive = g_driving ? (g_held_drive | pressed) : (g_held_drive & ~pressed);
+    g_held_drive &= now_held;
+    g_held = now_held;
     uint8_t now[256];
     game_keys_locked(now);
     for (int k = 1; k < 256; ++k) {
@@ -98,6 +154,21 @@ void set_key(int dik, bool down) {
     std::lock_guard<std::mutex> lk(g_mu);
     g_keys[dik] = down ? 0x80 : 0;
     update_events_locked();
+}
+
+void set_driving(bool d) {
+    {
+        std::lock_guard<std::mutex> lk(g_mu);
+        if (g_driving == d) return;
+        g_driving = d;
+        update_events_locked();
+    }
+    LOGI("input: %s controls", d ? "driving" : "menu");
+}
+
+bool driving() {
+    std::lock_guard<std::mutex> lk(g_mu);
+    return g_driving;
 }
 
 void keyboard(uint8_t out[256]) {

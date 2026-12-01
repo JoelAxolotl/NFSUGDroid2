@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-35:12
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:1-40:12
 	package
 		INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml
 	android:versionName
@@ -12,75 +12,87 @@ INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\ap
 		INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml
 	xmlns:android
 		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.MANAGE_EXTERNAL_STORAGE
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:5:5-82
+	android:name
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:5:22-79
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:5-108
+	android:maxSdkVersion
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:79-105
+	android:name
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:22-78
 uses-feature#0x00030002
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:4:5-78
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:8:5-78
 	android:glEsVersion
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:4:19-51
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:8:19-51
 	android:required
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:4:52-75
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:8:52-75
 uses-feature#android.hardware.gamepad
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:5:5-86
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:9:5-86
 	android:required
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:5:59-83
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:9:59-83
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:5:19-58
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:9:19-58
 uses-feature#android.hardware.touchscreen
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:5-90
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:10:5-90
 	android:required
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:63-87
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:10:63-87
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:6:19-62
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:10:19-62
 application
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:8:5-34:19
-INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:8:5-34:19
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:12:5-39:19
+INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:12:5-39:19
 	android:extractNativeLibs
 		INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml
+	android:requestLegacyExternalStorage
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:18:9-52
 	android:label
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:9:9-42
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:13:9-42
 	android:hasCode
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:11:9-31
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:15:9-31
 	android:appCategory
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:13:9-35
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:17:9-35
 	android:icon
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:10:9-58
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:14:9-58
 	android:theme
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:14:9-82
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:19:9-82
 	android:isGame
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:12:9-30
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:16:9-30
 activity#com.rea.nfsug2.LauncherActivity
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:16:9-24:20
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:21:9-29:20
 	android:screenOrientation
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:19:13-56
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:24:13-56
 	android:exported
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:18:13-36
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:23:13-36
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:17:13-45
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:22:13-45
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:20:13-23:29
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:25:13-28:29
 action#android.intent.action.MAIN
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:21:17-69
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:26:17-69
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:21:25-66
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:26:25-66
 category#android.intent.category.LAUNCHER
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:22:17-77
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:27:17-77
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:22:27-74
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:27:27-74
 activity#com.rea.nfsug2.GameActivity
-ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:26:9-33:144
+ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:31:9-38:144
 	android:screenOrientation
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:31:13-56
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:36:13-56
 	android:process
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:29:13-36
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:34:13-36
 	android:launchMode
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:30:13-44
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:35:13-44
 	android:exported
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:28:13-37
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:33:13-37
 	android:resizeableActivity
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:32:13-47
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:37:13-47
 	android:configChanges
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:33:13-141
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:38:13-141
 	android:name
-		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:27:13-41
+		ADDED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml:32:13-41
 uses-sdk
 INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from E:\Projecto\AI\Engineering\REA\Projects\Androids\NFSUG2\android\app\src\main\AndroidManifest.xml

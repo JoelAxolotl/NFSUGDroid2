@@ -4,8 +4,8 @@
 // The gamepad is exposed like the Xbox 360 controller's DirectInput driver:
 // X/Y = left stick, Rx/Ry = right stick, Z = triggers (LT up, RT down),
 // buttons 0..9 = A B X Y LB RB Back Start LS RS, POV 0 = D-pad.
-// The pad is also mirrored onto keyboard keys so menus and the game's default
-// keyboard driving controls work without configuring a controller.
+// The pad is also mirrored onto the game's default keyboard bindings, by context
+// (driving or menus), so it works without configuring a controller.
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -521,6 +521,11 @@ void dev_SetActionMap(cpu::Cpu& c) {
     }
     d->action_mapped = true;
     d->buffer_size = mem::rd32(f + 40);
+    // The game swaps its keyboard map between driving (uAppData 1 = Throttle) and
+    // the front-end maps; the pad follows (input.cpp game_keys).
+    if (d->kind == Kind::Keyboard)
+        input::set_driving(std::any_of(d->actions.begin(), d->actions.end(),
+                                       [](const BoundAction& a) { return a.app_data == 1; }));
     LOGI("DirectInput SetActionMap: %zu keyboard bindings active", d->actions.size());
     ret(c, DI_OK);
 }

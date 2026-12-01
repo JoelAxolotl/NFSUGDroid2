@@ -15,7 +15,7 @@
 namespace vfs {
 
 namespace {
-std::string g_game, g_user;
+std::string g_game, g_user, g_saves;
 std::string g_cwd = proc::kGameRootWin;
 std::mutex g_mu;
 // lowercase host path -> actual host path (only for existing entries)
@@ -91,10 +91,12 @@ std::string resolve_under(const std::string& root, const std::string& rel) {
 }
 }  // namespace
 
-void init(const std::string& game_dir, const std::string& user_dir) {
+void init(const std::string& game_dir, const std::string& user_dir, const std::string& save_dir) {
     g_game = game_dir;
     g_user = user_dir;
+    g_saves = save_dir;
     mkdir((g_user + "/profile").c_str(), 0755);
+    if (!g_saves.empty()) mkdir(g_saves.c_str(), 0775);
 }
 
 std::string full_win_path(const std::string& guest_path) {
@@ -132,6 +134,8 @@ std::string to_host(const std::string& guest_path) {
     std::string w = full_win_path(guest_path);
     std::string root = proc::kGameRootWin;
     if (starts_with_ci(w, root)) return resolve_under(g_game, w.substr(root.size()));
+    std::string saves = kSaveDirWin;
+    if (!g_saves.empty() && starts_with_ci(w, saves)) return resolve_under(g_saves, w.substr(saves.size()));
     std::string prof = kUserProfileWin;
     if (starts_with_ci(w, prof)) return resolve_under(g_user + "/profile", w.substr(prof.size()));
     std::string drive_dir = g_user + "/drive_" + (char)tolower((unsigned char)w[0]);
